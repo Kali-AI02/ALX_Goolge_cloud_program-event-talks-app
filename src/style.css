@@ -1,0 +1,86 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: #fff;
+    padding: 20px 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    color: #0056b3;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.search-bar {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.search-bar label {
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.search-bar input[type="text"] {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 250px;
+    font-size: 16px;
+}
+
+.talk-card {
+    background-color: #e9ecef;
+    border: 1px solid #dee2e6;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    padding: 15px;
+}
+
+.talk-card h2 {
+    color: #0056b3;
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.4em;
+}
+
+.talk-card p {
+    margin-bottom: 5px;
+}
+
+.talk-card .speakers {
+    font-style: italic;
+    color: #555;
+}
+
+.talk-card .categories {
+    font-weight: bold;
+    color: #007bff;
+}
+
+.talk-card .time {
+    font-weight: bold;
+    color: #28a745;
+}
+
+.lunch-break {
+    background-color: #ffeeba;
+    border: 1px solid #ffc107;
+    color: #856404;
+    padding: 15px;
+    margin-bottom: 15px;
+    text-align: center;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 1.2em;
+}

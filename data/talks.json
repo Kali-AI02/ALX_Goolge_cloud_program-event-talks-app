@@ -1,0 +1,50 @@
+[
+  {
+    "id": "talk1",
+    "title": "Introduction to AI",
+    "speakers": ["Alice Smith"],
+    "category": ["AI", "Machine Learning"],
+    "description": "An overview of artificial intelligence and its applications.",
+    "duration": 60
+  },
+  {
+    "id": "talk2",
+    "title": "Web Development with Node.js",
+    "speakers": ["Bob Johnson"],
+    "category": ["Web Development", "Node.js"],
+    "description": "Learn the basics of building web applications using Node.js.",
+    "duration": 60
+  },
+  {
+    "id": "talk3",
+    "title": "Data Science Fundamentals",
+    "speakers": ["Charlie Brown", "Diana Prince"],
+    "category": ["Data Science", "Analytics"],
+    "description": "Essential concepts and techniques in data science.",
+    "duration": 60
+  },
+  {
+    "id": "talk4",
+    "title": "Cloud Computing Essentials",
+    "speakers": ["Eve Williams"],
+    "category": ["Cloud", "DevOps"],
+    "description": "Understanding the core principles of cloud computing.",
+    "duration": 60
+  },
+  {
+    "id": "talk5",
+    "title": "Cybersecurity Best Practices",
+    "speakers": ["Frank White"],
+    "category": ["Cybersecurity", "Security"],
+    "description": "Key strategies for securing your applications and data.",
+    "duration": 60
+  },
+  {
+    "id": "talk6",
+    "title": "Frontend Frameworks Comparison",
+    "speakers": ["Grace Hopper", "Heidi Klum"],
+    "category": ["Frontend", "JavaScript Frameworks"],
+    "description": "A comparative analysis of popular frontend JavaScript frameworks.",
+    "duration": 60
+  }
+]

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Talks Event Schedule</title>
+    <style>body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: #fff;
+    padding: 20px 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    color: #0056b3;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.search-bar {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.search-bar label {
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.search-bar input[type="text"] {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 250px;
+    font-size: 16px;
+}
+
+.talk-card {
+    background-color: #e9ecef;
+    border: 1px solid #dee2e6;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    padding: 15px;
+}
+
+.talk-card h2 {
+    color: #0056b3;
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.4em;
+}
+
+.talk-card p {
+    margin-bottom: 5px;
+}
+
+.talk-card .speakers {
+    font-style: italic;
+    color: #555;
+}
+
+.talk-card .categories {
+    font-weight: bold;
+    color: #007bff;
+}
+
+.talk-card .time {
+    font-weight: bold;
+    color: #28a745;
+}
+
+.lunch-break {
+    background-color: #ffeeba;
+    border: 1px solid #ffc107;
+    color: #856404;
+    padding: 15px;
+    margin-bottom: 15px;
+    text-align: center;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+</style>
+</head>
+<body>
+    <div class="container">
+        <h1>Technical Talks Event Schedule</h1>
+        <div class="search-bar">
+            <label for="category-search">Search by Category:</label>
+            <input type="text" id="category-search" placeholder="e.g., AI, Web Development">
+        </div>
+        <div id="schedule">
+            <!-- Schedule will be rendered here by JavaScript -->
+        </div>
+    </div>
+    
+    <script>
+        window.TALK_DATA = [
+  {
+    "id": "talk1",
+    "title": "Introduction to AI",
+    "speakers": ["Alice Smith"],
+    "category": ["AI", "Machine Learning"],
+    "description": "An overview of artificial intelligence and its applications.",
+    "duration": 60
+  },
+  {
+    "id": "talk2",
+    "title": "Web Development with Node.js",
+    "speakers": ["Bob Johnson"],
+    "category": ["Web Development", "Node.js"],
+    "description": "Learn the basics of building web applications using Node.js.",
+    "duration": 60
+  },
+  {
+    "id": "talk3",
+    "title": "Data Science Fundamentals",
+    "speakers": ["Charlie Brown", "Diana Prince"],
+    "category": ["Data Science", "Analytics"],
+    "description": "Essential concepts and techniques in data science.",
+    "duration": 60
+  },
+  {
+    "id": "talk4",
+    "title": "Cloud Computing Essentials",
+    "speakers": ["Eve Williams"],
+    "category": ["Cloud", "DevOps"],
+    "description": "Understanding the core principles of cloud computing.",
+    "duration": 60
+  },
+  {
+    "id": "talk5",
+    "title": "Cybersecurity Best Practices",
+    "speakers": ["Frank White"],
+    "category": ["Cybersecurity", "Security"],
+    "description": "Key strategies for securing your applications and data.",
+    "duration": 60
+  },
+  {
+    "id": "talk6",
+    "title": "Frontend Frameworks Comparison",
+    "speakers": ["Grace Hopper", "Heidi Klum"],
+    "category": ["Frontend", "JavaScript Frameworks"],
+    "description": "A comparative analysis of popular frontend JavaScript frameworks.",
+    "duration": 60
+  }
+]
+;
+    </script>
+    <script>document.addEventListener('DOMContentLoaded', () => {
+    const talks = window.TALK_DATA; // Data will be injected globally by the build script
+    const scheduleContainer = document.getElementById('schedule');
+    const categorySearchInput = document.getElementById('category-search');
+
+    const eventStartTime = new Date();
+    eventStartTime.setHours(10, 0, 0, 0); // Event starts at 10:00 AM
+
+    const renderSchedule = (filteredTalks = talks) => {
+        scheduleContainer.innerHTML = ''; // Clear previous schedule
+
+        let currentTime = new Date(eventStartTime);
+        let talkCounter = 0;
+
+        filteredTalks.forEach((talk, index) => {
+            if (talkCounter === 3) { // After 3rd talk, add lunch break
+                const lunchEndTime = new Date(currentTime.getTime() + 60 * 60 * 1000); // 1 hour lunch
+                scheduleContainer.innerHTML += `
+                    <div class="lunch-break">
+                        1:20 PM - 2:20 PM: Lunch Break
+                    </div>
+                `;
+                currentTime = new Date(lunchEndTime); // Move time past lunch
+            }
+
+            const talkEndTime = new Date(currentTime.getTime() + talk.duration * 60 * 1000); // Add talk duration
+            const talkTime = `${currentTime.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })} - ${talkEndTime.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`;
+
+            const talkElement = document.createElement('div');
+            talkElement.classList.add('talk-card');
+            talkElement.innerHTML = `
+                <p class="time">${talkTime}</p>
+                <h2>${talk.title}</h2>
+                <p class="speakers">Speaker(s): ${talk.speakers.join(', ')}</p>
+                <p class="categories">Categories: ${talk.category.join(', ')}</p>
+                <p>${talk.description}</p>
+            `;
+            scheduleContainer.appendChild(talkElement);
+
+            currentTime = new Date(talkEndTime.getTime() + 10 * 60 * 1000); // Add 10 mins transition
+            talkCounter++;
+        });
+    };
+
+    categorySearchInput.addEventListener('input', (event) => {
+        const searchTerm = event.target.value.toLowerCase();
+        const filteredTalks = talks.filter(talk =>
+            talk.category.some(cat => cat.toLowerCase().includes(searchTerm))
+        );
+        renderSchedule(filteredTalks);
+    });
+
+    // Initial render of the schedule
+    renderSchedule();
+});
+</script>
+    
+</body>
+</html>
